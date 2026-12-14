@@ -1,0 +1,23 @@
+{
+  "purpose": "sensitivity to a common codec round trip at 640x480",
+  "variants": {
+    "png_roundtrip": {
+      "format": "PNG",
+      "quality": null
+    },
+    "jpeg_q95": {
+      "format": "JPEG",
+      "quality": 95
+    }
+  },
+  "common_preprocessing": [
+    "decode original image to RGB",
+    "bilinear antialias resize to 640x480",
+    "round to 8-bit RGB",
+    "encode and decode using the variant codec",
+    "bilinear antialias resize to 224x168",
+    "ImageNet channel normalization"
+  ],
+  "model_and_training": "same MobileNetV3-Small ImageNet1K_V1 frozen features, source-ID splits, validation selection, logistic regression, and 0.5 threshold as the registered primary protocol",
+  "limits": "the common round trip does not remove prior JPEG compression or the extra 1152x864-to-640x480 resampling for SDXL"
+}

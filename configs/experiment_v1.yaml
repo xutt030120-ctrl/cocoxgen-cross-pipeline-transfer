@@ -1,0 +1,73 @@
+title: "Bidirectional Cross-Pipeline Transfer in AI-Generated Image Detection: A Prompt-Stratified Study on COCOXGEN"
+dataset:
+  name: COCOXGEN
+  repository_commit: be9511965170e6e1bccbcdf1c1a49c99f1a6098b
+  data_manifest: data/data_manifest.csv
+  data_root_environment_variable: COCOXGEN_DATA_DIR
+  source_groups: 750
+  images: 3750
+  licenses_included: [1, 2, 4, 5]
+  licenses_excluded: [3, 6]
+  use_scope: noncommercial_course_research
+  redistribution: "Do not publish COCO images or image derivatives"
+splits:
+  seeds: [2026, 2027, 2028]
+  rng: numpy.PCG64
+  train_validation_test_groups: [525, 113, 112]
+  group_key: source_id
+  cross_seed_test_overlap: allowed_and_audited
+  cross_seed_summary_interpretation: descriptive_split_sensitivity_not_independent_replications
+  realized_cross_seed_test_overlap_ids: {"2026_2027": 15, "2026_2028": 19, "2027_2028": 17}
+  train_validation_prompt_selection: balanced_short_long_shared_across_pipelines
+  test_prompt_strata: [short, long]
+preprocessing:
+  color: RGB
+  source_normalization_width: 640
+  source_normalization_height: 480
+  model_input_width: 224
+  model_input_height: 168
+  stages: [original_to_640x480, 640x480_to_224x168]
+  preserve_aspect_ratio: true
+  interpolation: bilinear
+  align_corners: false
+  antialias: true
+  normalization_mean: [0.485, 0.456, 0.406]
+  normalization_std: [0.229, 0.224, 0.225]
+model:
+  backbone: torchvision.mobilenet_v3_small
+  weights: IMAGENET1K_V1
+  weights_sha256: 047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f
+  backbone_trainable: false
+  feature_dim: 576
+classifier:
+  pipeline: StandardScaler_then_LogisticRegression
+  solver: lbfgs
+  c_candidates: [0.01, 0.1, 1, 10]
+  max_iter: 5000
+  c_selection_metric: validation_balanced_accuracy_on_merged_source_pipeline_prompt_strata
+  c_selection_tie_break: smallest_C
+  test_probability_threshold: 0.5
+  class_balance: one_real_to_one_generated_per_training_source_group
+evaluation:
+  train_test_matrix: [SDXL_to_SDXL, SDXL_to_Fooocus, Fooocus_to_Fooocus, Fooocus_to_SDXL]
+  test_cohort_scope: "closed-set real-versus-generated classification on the COCOXGEN cohort"
+  primary_metrics: [AUROC, balanced_accuracy]
+  balanced_accuracy_threshold: 0.5
+  prompt_stratification: [short, long]
+  report_per_seed: true
+  summary: mean_and_standard_deviation_across_three_seeds
+  paired_bootstrap_unit: COCO_source_id
+  paired_bootstrap_replicates: 2000
+  paired_bootstrap_seed: 314159
+compute:
+  device: CPU
+  torch_threads: 2
+  paid_gpu_hours: 0
+interpretation:
+  scope: "the four COCOXGEN train/test pipeline conditions only"
+  source_resolution_and_encoding_are_coupled_to_pipeline: true
+  do_not_claim_open_world_or_general_unseen_generator_detection: true
+integrity:
+  data_manifest_sha256: 9d29d575dcd30ff77e064402fd7a4a2816dacd303ea36fad5b4de8a5a0352a53
+  dataset_audit: reports/data_download/dataset-audit.json
+  split_status: registered_experiment_v1

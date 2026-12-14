@@ -1,0 +1,4 @@
+﻿seed,source_groups,unique_short_prompt_texts,unique_long_prompt_texts,train_groups_with_short_prompt,unique_short_texts_seen_in_training,test_groups,test_groups_with_prompt_seen_in_training,test_groups_with_unseen_prompt,distinct_unseen_test_prompt_texts,seen_test_group_fraction,interpretation
+2026,750,78,750,262,61,112,104,8,7,0.9285714285714286,image-only model; prompt-linked visual content overlap
+2027,750,78,750,262,56,112,101,11,8,0.9017857142857143,image-only model; prompt-linked visual content overlap
+2028,750,78,750,262,62,112,108,4,4,0.9642857142857143,image-only model; prompt-linked visual content overlap

@@ -1,0 +1,89 @@
+{
+  "status": "dataset_integrity_pass",
+  "source_id_count": 750,
+  "image_count": 3750,
+  "label_counts": {
+    "fake": 3000,
+    "real": 750
+  },
+  "pipeline_counts": {
+    "sdxl": 1500,
+    "coco": 750,
+    "fooocus": 1500
+  },
+  "total_image_bytes": 950350304,
+  "data_dir": "local-only image cache omitted from release",
+  "images_inside_project": false,
+  "sha256_verified": true,
+  "dimensions_and_formats_verified": true,
+  "source_groups_complete": true,
+  "license_metadata_matched": true,
+  "NoDerivs_excluded": true,
+  "split_candidates": [
+    {
+      "seed": 2026,
+      "groups": {
+        "train": 525,
+        "validation": 113,
+        "test": 112
+      },
+      "balanced_prompt_choices": {
+        "train": {
+          "short": 262,
+          "long": 263
+        },
+        "validation": {
+          "long": 57,
+          "short": 56
+        }
+      },
+      "source_ids_disjoint": true,
+      "split_status": "registered_experiment_v1"
+    },
+    {
+      "seed": 2027,
+      "groups": {
+        "train": 525,
+        "validation": 113,
+        "test": 112
+      },
+      "balanced_prompt_choices": {
+        "train": {
+          "short": 262,
+          "long": 263
+        },
+        "validation": {
+          "short": 56,
+          "long": 57
+        }
+      },
+      "source_ids_disjoint": true,
+      "split_status": "registered_experiment_v1"
+    },
+    {
+      "seed": 2028,
+      "groups": {
+        "train": 525,
+        "validation": 113,
+        "test": 112
+      },
+      "balanced_prompt_choices": {
+        "train": {
+          "long": 263,
+          "short": 262
+        },
+        "validation": {
+          "short": 56,
+          "long": 57
+        }
+      },
+      "source_ids_disjoint": true,
+      "split_status": "registered_experiment_v1"
+    }
+  ],
+  "cross_seed_test_id_overlap": {
+    "2026_2027": 15,
+    "2026_2028": 19,
+    "2027_2028": 17
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "experiment_id": "v1_protocol",
+  "started_unix_time": 1797020726.4686043,
+  "elapsed_seconds": 1.4135031700134277,
+  "seed_count": 3,
+  "trained_models": 6,
+  "test_conditions": 24,
+  "prediction_rows": 5376,
+  "feature_archive": "local-only feature archive omitted from release",
+  "feature_archive_sha256": "222f67bd700a2e9c400d1f007ef2848ade7c0af8d80b27655b27e6c80931a27d",
+  "feature_weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+  "feature_shape": [
+    3750,
+    576
+  ],
+  "registered_preprocessing_stages": [
+    "original_to_640x480",
+    "640x480_to_224x168"
+  ],
+  "pipeline_source_encoding": {
+    "COCO": "640x480 JPEG",
+    "Fooocus": "640x480 PNG",
+    "SDXL": "1152x864 JPEG",
+    "interpretation": "pipeline is confounded with source resolution and encoding"
+  },
+  "data_manifest_sha256": "9d29d575dcd30ff77e064402fd7a4a2816dacd303ea36fad5b4de8a5a0352a53",
+  "config_sha256": "abd110caa75f6965da682ae8fa213438d48d4e571a1ddd98707e26b1deef17e4",
+  "run_script_sha256": "4258ca661de318e41a1718a474ded7dd534394080cdbed3a4a3565f41d9f55b5",
+  "feature_extraction_script_sha256": "ba719d94bfdb7dd2d749ea7c93b7577640a9406b27b22d7101ca2de009ccf4ea",
+  "torch_version": "2.8.0+cpu",
+  "torchvision_version": "0.23.0+cpu",
+  "scikit_learn_version": "1.10.0",
+  "python_version": "3.12.10 (main, May 30 2025, 05:39:07) [MSC v.1943 64 bit (AMD64)]",
+  "device": "cpu",
+  "metrics_file": "experiments\\v1_protocol\\metrics_per_condition.csv",
+  "predictions_file": "experiments\\v1_protocol\\predictions.csv",
+  "hyperparameters_file": "experiments\\v1_protocol\\selected_hyperparameters.csv",
+  "no_paper_claims_generated": true
+}

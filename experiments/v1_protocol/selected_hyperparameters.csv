@@ -1,0 +1,7 @@
+﻿seed,train_pipeline,selected_C,validation_balanced_accuracy,c_candidates,threshold,model_path,model_sha256
+2026,sdxl,0.1,0.9203539823008849,0.01;0.1;1.0;10.0,0.5,experiments\v1_protocol\models\seed_2026_sdxl.joblib,f5fd99e4b86d0651c4cc3e8108125242183df1d110dd8f8d7cf21297a1b60433
+2026,fooocus,0.01,0.9026548672566372,0.01;0.1;1.0;10.0,0.5,experiments\v1_protocol\models\seed_2026_fooocus.joblib,8215de7c393af4df4c521cfd45e017082e80a4e1958afa926e11c547a5e4a9c6
+2027,sdxl,0.1,0.9424778761061947,0.01;0.1;1.0;10.0,0.5,experiments\v1_protocol\models\seed_2027_sdxl.joblib,11cc6bb6438ab2e6ccc84aeea55b89779e56619d4dcd0869aecc57978770a48a
+2027,fooocus,0.01,0.9203539823008849,0.01;0.1;1.0;10.0,0.5,experiments\v1_protocol\models\seed_2027_fooocus.joblib,d497334ee5c3fa7c0d108c68878f6977ee885c06eb2647511527b86ffd2faea0
+2028,sdxl,0.01,0.9247787610619469,0.01;0.1;1.0;10.0,0.5,experiments\v1_protocol\models\seed_2028_sdxl.joblib,4b98bec7085dcbc0af0306a205a166f31d6f6dcde0fb2cbbc911f22c2e598246
+2028,fooocus,0.01,0.8628318584070795,0.01;0.1;1.0;10.0,0.5,experiments\v1_protocol\models\seed_2028_fooocus.joblib,75c2f36e913f19969ba13612d3bc4dd8227ec1d07b4d06794771237c2ffa3770

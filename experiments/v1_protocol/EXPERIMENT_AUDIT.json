@@ -1,0 +1,37 @@
+{
+  "audit_skill": "experiment-audit",
+  "date": "2026-12-12",
+  "overall_verdict": "pass_with_scope_qualifications",
+  "integrity_status": "pass",
+  "evaluation_type": "real_dataset_labels",
+  "checks": {
+    "ground_truth_provenance": "pass",
+    "score_normalization": "pass",
+    "result_existence_and_reproduction": "pass",
+    "dead_code": "pass",
+    "scope": "warn",
+    "prompt_bootstrap_pairing": "pass",
+    "within_seed_split_leakage": "pass",
+    "cross_seed_test_overlap": "warn",
+    "config_manifest_feature_and_split_hashes": "pass",
+    "resolution_encoding_confound": "warn"
+  },
+  "evidence": {
+    "run_summary": "experiments/v1_protocol/run_summary.json",
+    "dataset_audit": "reports/data_download/dataset-audit.json",
+    "result_audit": "experiments/v1_protocol/result_audit.json",
+    "predictions": "experiments/v1_protocol/predictions.csv",
+    "metrics": "experiments/v1_protocol/metrics_per_condition.csv",
+    "paired_bootstrap": "experiments/v1_protocol/prompt_paired_bootstrap.csv",
+    "report": "experiments/v1_protocol/EXPERIMENT_AUDIT.md"
+  },
+  "claims": [
+    {"id": "cross_pipeline_performance", "impact": "supported_with_cohort_and_preprocessing_scope"},
+    {"id": "prompt_stratum_contrast", "impact": "supported_as_association_not_causal_word_count_effect"},
+    {"id": "open_world_or_unseen_architecture_generalization", "impact": "unsupported"},
+    {"id": "independent_three_seed_replications", "impact": "unsupported_due_to_test_split_overlap"}
+  ],
+  "direct_resize_run": "archived_and_excluded",
+  "duplicate_header_intermediate_run": "archived_and_excluded",
+  "generated_at": "2026-12-12"
+}

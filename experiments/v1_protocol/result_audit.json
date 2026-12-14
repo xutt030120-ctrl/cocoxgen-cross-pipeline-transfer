@@ -1,0 +1,26 @@
+{
+  "status": "prediction_audit_pass",
+  "prediction_rows": 5376,
+  "metric_rows": 24,
+  "conditions_recomputed": 24,
+  "all_metrics_reproduce_from_predictions": true,
+  "samples_per_condition": 224,
+  "source_groups_per_condition": 112,
+  "threshold_labels_reproduced_from_scores": true,
+  "cross_seed_test_overlap": {
+    "2026_2027": 15,
+    "2026_2028": 19,
+    "2027_2028": 17
+  },
+  "config_sha256_verified": true,
+  "data_manifest_sha256_verified": true,
+  "split_sha256_verified": true,
+  "input_sha256_verified": true,
+  "bootstrap_contrasts": 12,
+  "bootstrap_replicates_each": 2000,
+  "outputs": [
+    "experiments\\v1_protocol\\summary_across_seeds.csv",
+    "experiments\\v1_protocol\\cross_pipeline_gaps.csv",
+    "experiments\\v1_protocol\\prompt_paired_bootstrap.csv"
+  ]
+}
